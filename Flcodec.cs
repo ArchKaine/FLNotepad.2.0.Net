@@ -9,7 +9,483 @@ namespace FLNotePad
     /// Manipulates character state data such as that available in a
     /// saved game file.
     /// To allow easy manipulation, the class exposes information as
-    /// clearly understandable text wherever possible. There are limitations
+    /// clearly understandable text wherever possible. There are limitationsusing System;
+using System.Collections;
+using System.Collections.Specialized;
+using System.Globalization;
+using System.IO;
+using System.Text;
+
+namespace FLNotePad
+{
+    /// <summary>
+    /// Manipulates character state data such as that available in a
+    /// saved game file.
+    /// </summary>
+    public class Flcodec
+    {
+        private static readonly byte[] Fls1Header = Encoding.ASCII.GetBytes("FLS1");
+        private static readonly byte[] GeneKey = Encoding.ASCII.GetBytes("Gene");
+
+        private readonly MemoryStream pilotStream;
+        private string mySourceFile;
+        private string myAccountFolder;
+        private string myBaseFileName;
+
+        public Flcodec()
+        {
+            pilotStream = new MemoryStream();
+        }
+
+        public MemoryStream PilotStream => pilotStream;
+
+        public bool IsEncoded { get; private set; }
+
+        /// <summary>
+        /// Name of the folder where the pilot's file is stored.
+        /// </summary>
+        public string AccountFolder => myAccountFolder;
+
+        /// <summary>
+        /// Base name (without the .fl) of the file where the pilot is stored.
+        /// </summary>
+        public string BaseFileName => myBaseFileName;
+
+        /// <summary>
+        /// Returns a string representation of the decoded pilot state without
+        /// consuming the underlying stream position.
+        /// </summary>
+        public string RawData
+        {
+            get
+            {
+                return Encoding.Latin1.GetString(pilotStream.ToArray());
+            }
+        }
+
+        public PilotInformation GetPilotInformation()
+        {
+            pilotStream.Position = 0;
+            PilotInformation pi = new PilotInformation();
+            pi.FromStream(pilotStream);
+            pi.FileName = myBaseFileName;
+            pi.AccountFolder = myAccountFolder;
+            return pi;
+        }
+
+        private static string GetSinglePlayerPath()
+        {
+            return Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                "My Games",
+                "Freelancer",
+                "Accts",
+                "SinglePlayer");
+        }
+
+        /// <summary>
+        /// Returns list of all Freelancer SinglePlayer .fl files.
+        /// </summary>
+        public static ArrayList FlFileList()
+        {
+            ArrayList files = new ArrayList();
+            string sourcePath = GetSinglePlayerPath();
+
+            if (!Directory.Exists(sourcePath))
+            {
+                return files;
+            }
+
+            foreach (string subSource in Directory.GetDirectories(sourcePath))
+            {
+                foreach (string sourceFile in Directory.GetFiles(subSource))
+                {
+                    if (Path.GetExtension(sourceFile).Equals(".fl", StringComparison.OrdinalIgnoreCase))
+                    {
+                        files.Add(Path.GetFullPath(sourceFile));
+                    }
+                }
+            }
+
+            return files;
+        }
+
+        /// <summary>
+        /// Attempts batch decoding of all Freelancer FL files on the computer.
+        /// </summary>
+        public bool BatchDecode(string targetFolder)
+        {
+            bool success = true;
+            string sourcePath = GetSinglePlayerPath();
+
+            if (string.IsNullOrEmpty(targetFolder))
+            {
+                targetFolder = sourcePath;
+            }
+
+            if (!Directory.Exists(sourcePath))
+            {
+                return false;
+            }
+
+            if (!Directory.Exists(targetFolder))
+            {
+                try
+                {
+                    Directory.CreateDirectory(targetFolder);
+                }
+                catch
+                {
+                    return false;
+                }
+            }
+
+            foreach (string subSource in Directory.GetDirectories(sourcePath))
+            {
+                string subTarget = Path.Combine(targetFolder, Path.GetFileName(subSource));
+
+                if (!Directory.Exists(subTarget))
+                {
+                    try
+                    {
+                        Directory.CreateDirectory(subTarget);
+                    }
+                    catch
+                    {
+                        success = false;
+                        continue;
+                    }
+                }
+
+                foreach (string sourceFile in Directory.GetFiles(subSource))
+                {
+                    if (!Path.GetExtension(sourceFile).Equals(".fl", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    string targetPath = Path.Combine(subTarget, Path.GetFileName(sourceFile));
+                    Load(sourceFile);
+                    if (!SaveTo(targetPath))
+                    {
+                        success = false;
+                    }
+                }
+            }
+
+            return success;
+        }
+
+        private static bool HasFls1Header(byte[] data)
+        {
+            return data.Length >= 4
+                && data[0] == Fls1Header[0]
+                && data[1] == Fls1Header[1]
+                && data[2] == Fls1Header[2]
+                && data[3] == Fls1Header[3];
+        }
+
+        private static byte[] ApplyGeneCipher(byte[] input, int offset)
+        {
+            int length = input.Length - offset;
+            byte[] output = new byte[length];
+
+            for (int i = 0; i < length; i++)
+            {
+                byte mask = (byte)(((GeneKey[i % 4] + i) % 256) | 0x80);
+                output[i] = (byte)(input[i + offset] ^ mask);
+            }
+
+            return output;
+        }
+
+        /// <summary>
+        /// Decodes data from a Freelancer .fl save game file.
+        /// </summary>
+        public string Load(string filepath)
+        {
+            mySourceFile = Path.GetFullPath(filepath);
+            myAccountFolder = Path.GetFileName(Path.GetDirectoryName(mySourceFile));
+            myBaseFileName = Path.GetFileNameWithoutExtension(mySourceFile);
+
+            byte[] rawBytes = File.ReadAllBytes(mySourceFile);
+            IsEncoded = HasFls1Header(rawBytes);
+
+            byte[] decoded = IsEncoded ? ApplyGeneCipher(rawBytes, 4) : rawBytes;
+
+            pilotStream.SetLength(0);
+            pilotStream.Write(decoded, 0, decoded.Length);
+            pilotStream.Position = 0;
+
+            return RawData;
+        }
+
+        /// <summary>
+        /// Saves edited text to a Freelancer .fl file, optionally re-encoding with FLS1.
+        /// </summary>
+        public bool SaveText(string content, string filepath, bool encode = true)
+        {
+            try
+            {
+                // Normalize line endings to CRLF for Freelancer compatibility
+                string normalized = content.Replace("\r\n", "\n").Replace("\n", "\r\n");
+                byte[] plainBytes = Encoding.Latin1.GetBytes(normalized);
+
+                pilotStream.SetLength(0);
+                pilotStream.Write(plainBytes, 0, plainBytes.Length);
+                pilotStream.Position = 0;
+
+                if (encode)
+                {
+                    byte[] encodedBody = ApplyGeneCipher(plainBytes, 0);
+                    using (FileStream target = new FileStream(filepath, FileMode.Create, FileAccess.Write))
+                    {
+                        target.Write(Fls1Header, 0, Fls1Header.Length);
+                        target.Write(encodedBody, 0, encodedBody.Length);
+                    }
+                }
+                else
+                {
+                    File.WriteAllBytes(filepath, plainBytes);
+                }
+
+                mySourceFile = Path.GetFullPath(filepath);
+                IsEncoded = encode;
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Saves the loaded decoded game data back to the original FL file.
+        /// </summary>
+        public bool Save()
+        {
+            return SaveTo(mySourceFile);
+        }
+
+        /// <summary>
+        /// Saves the current decoded buffer to a file.
+        /// </summary>
+        public bool SaveTo(string newPath)
+        {
+            try
+            {
+                using (FileStream target = new FileStream(newPath, FileMode.Create, FileAccess.Write))
+                {
+                    pilotStream.WriteTo(target);
+                }
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+    }
+
+    public class PilotInformation
+    {
+        public string Name => myName;
+        private string myName;
+
+        public ArrayList Equipment => myEquipment;
+        private readonly ArrayList myEquipment;
+
+        public ArrayList Cargo => myCargo;
+        private readonly ArrayList myCargo;
+
+        public string Ship => myShip;
+        private string myShip;
+
+        public ArrayList EquippedItems => myEquippedItems;
+        private readonly ArrayList myEquippedItems;
+
+        private readonly StringCollection multiTypeNames;
+        private readonly StringCollection unparsedData;
+        private readonly StringDictionary myProperties;
+        private readonly StringDictionary myVisits;
+        private readonly StringDictionary myHouses;
+        private readonly StringCollection myVisitedSystems;
+        private readonly StringCollection myVisitedHoles;
+        private readonly StringCollection myVisitedBases;
+        private readonly StringCollection myNpcLockedGates;
+        private readonly StringCollection myLockedGates;
+
+        private bool mySkipVisits = true;
+        private bool myTerminateAtVisits = true;
+
+        public PilotInformation()
+        {
+            myEquipment = new ArrayList();
+            myCargo = new ArrayList();
+            myProperties = new StringDictionary();
+            unparsedData = new StringCollection();
+            multiTypeNames = new StringCollection
+            {
+                "base_cargo", "base_equip", "base_visited", "cargo",
+                "equip", "holes_visited", "house", "locked_gate",
+                "npc_locked_gate", "sys_visited", "wg", "visit"
+            };
+            myVisits = new StringDictionary();
+            myHouses = new StringDictionary();
+            myVisitedSystems = new StringCollection();
+            myVisitedHoles = new StringCollection();
+            myVisitedBases = new StringCollection();
+            myNpcLockedGates = new StringCollection();
+            myLockedGates = new StringCollection();
+            myEquippedItems = new ArrayList();
+        }
+
+        public void FromStream(MemoryStream dataStream)
+        {
+            dataStream.Position = 0;
+            using (StreamReader tr = new StreamReader(dataStream, Encoding.Latin1, false, 1024, leaveOpen: true))
+            {
+                char[] delimiters = { '=', ',' };
+                string datum;
+
+                while ((datum = tr.ReadLine()) != null)
+                {
+                    int commentPosition = datum.IndexOf(';');
+                    if (commentPosition == 0)
+                    {
+                        continue;
+                    }
+                    else if (commentPosition > 0)
+                    {
+                        datum = datum.Substring(0, commentPosition);
+                    }
+
+                    if (datum.IndexOf('=') == -1)
+                    {
+                        unparsedData.Add(datum);
+                        continue;
+                    }
+
+                    string[] data = datum.Split(delimiters);
+                    data[0] = data[0].Trim();
+
+                    if (data[0] == "name")
+                    {
+                        StringBuilder sb = new StringBuilder();
+                        string name = datum.Substring(datum.IndexOf('=') + 1).Trim();
+                        try
+                        {
+                            for (int i = 0; i + 4 <= name.Length; i += 4)
+                            {
+                                sb.Append((char)int.Parse(name.Substring(i, 4), NumberStyles.HexNumber));
+                            }
+                            myName = sb.ToString();
+                        }
+                        catch
+                        {
+                            myName = name;
+                        }
+                    }
+                    else if (multiTypeNames.Contains(data[0]))
+                    {
+                        if (data[0] == "visit")
+                        {
+                            if (mySkipVisits) { }
+                            else if (myTerminateAtVisits) { break; }
+                            else if (data.Length >= 3)
+                            {
+                                myVisits[data[1].Trim()] = data[2].Trim();
+                            }
+                        }
+                        else if (data[0] == "equip" || data[0] == "base_equip")
+                        {
+                            if (data.Length >= 2)
+                            {
+                                EquippedItem ei = new EquippedItem();
+                                myEquipment.Add(data[1].Trim());
+                                myEquippedItems.Add(data.Length < 3
+                                    ? ei.FromData(data[1].Trim())
+                                    : ei.FromData(data[1].Trim(), data[2].Trim()));
+                            }
+                        }
+                        else if (data[0] == "cargo" || data[0] == "base_cargo")
+                        {
+                            if (data.Length >= 2)
+                            {
+                                myCargo.Add(data[1].Trim());
+                            }
+                        }
+                        else if (data[0] == "house" && data.Length >= 3)
+                        {
+                            myHouses[data[2].Trim()] = data[1].Trim();
+                        }
+                        else if (data[0] == "sys_visited" && data.Length >= 2)
+                        {
+                            myVisitedSystems.Add(data[1].Trim());
+                        }
+                        else if (data[0] == "base_visited" && data.Length >= 2)
+                        {
+                            myVisitedBases.Add(data[1].Trim());
+                        }
+                        else if (data[0] == "holes_visited" && data.Length >= 2)
+                        {
+                            myVisitedHoles.Add(data[1].Trim());
+                        }
+                        else if (data[0] == "npc_locked_gate" && data.Length >= 2)
+                        {
+                            myNpcLockedGates.Add(data[1].Trim());
+                        }
+                        else if (data[0] == "locked_gate" && data.Length >= 2)
+                        {
+                            myLockedGates.Add(data[1].Trim());
+                        }
+                    }
+                    else if (data[0] == "ship_archetype" && data.Length >= 2)
+                    {
+                        myShip = data[1].Trim();
+                        myEquipment.Add(myShip);
+                    }
+                }
+            }
+        }
+
+        public string FileName { get; set; }
+
+        public string AccountFolder { get; set; }
+
+        public bool SkipVisits
+        {
+            get => mySkipVisits;
+            set => mySkipVisits = value;
+        }
+
+        public bool TerminateAtVisits
+        {
+            get => myTerminateAtVisits;
+            set => myTerminateAtVisits = value;
+        }
+    }
+
+    public struct EquippedItem
+    {
+        public string Hardpoint;
+        public string Id;
+
+        public EquippedItem FromData(string hp, string id)
+        {
+            Hardpoint = hp;
+            Id = id;
+            return this;
+        }
+
+        public EquippedItem FromData(string id)
+        {
+            Hardpoint = string.Empty;
+            Id = id;
+            return this;
+        }
+    }
+}
     /// to this - hashes and nicknames are used for most list elements.
     /// </summary>
     public class Flcodec
