@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
+using System;
 using System.Text;
 using System.Windows.Forms;
 
@@ -11,215 +6,199 @@ namespace FLNotePad
 {
     public partial class XMLConverter : Form
     {
-        public XMLConverter() {
+        public XMLConverter()
+        {
             InitializeComponent();
             shipTypeSelector();
         }
 
-        protected void shipTypeSelector() {
-            if (shipTypeComboBox.Text.Equals("")
-                ^ (!shipTypeComboBox.Text.Equals("")
-                && !shipTypeComboBox.Text.Equals("FIGHTER")
-                && !shipTypeComboBox.Text.Equals("FREIGHTER")
-                && !shipTypeComboBox.Text.Equals("TRANSPORT")
-                && !shipTypeComboBox.Text.Equals("GUNBOAT")
-                && !shipTypeComboBox.Text.Equals("CRUISER")
-                && !shipTypeComboBox.Text.Equals("CAPITAL"))) {
-                this.shipTypeComboBox.Text = "FIGHTER";
+        private static string EscapeXmlText(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+            {
+                return string.Empty;
             }
-            if (shipTypeComboBox.Text.Equals("FIGHTER")) {
-                this.gunCountNumericUpDown.Minimum = 0;
-                this.gunCountNumericUpDown.Maximum = 8;
-                this.turretCountNumericUpDown.Minimum = 0;
-                this.turretCountNumericUpDown.Maximum = 8;
-                this.torpCountNumericUpDown.Minimum = 0;
-                this.torpCountNumericUpDown.Maximum = 4;
-                this.missileCountNumericUpDown.Minimum = 0;
-                this.missileCountNumericUpDown.Maximum = 8;
-                this.maxCargoNumericUpDown.Minimum = 20;
-                this.maxCargoNumericUpDown.Maximum = 250;
-                this.maxCargoNumericUpDown.Increment = 5;
-                this.maxShieldMountsNumericUpDown.Minimum = 0;
-                this.maxShieldMountsNumericUpDown.Maximum = 2;
-                this.maxDisruptorCountNumericUpDown.Minimum = 0;
-                this.maxDisruptorCountNumericUpDown.Maximum = 4;
-                this.counterMeasureCounterNumericUpDown.Minimum = 0;
-                this.counterMeasureCounterNumericUpDown.Maximum = 2;
-                this.mineCounterNumericUpDown.Minimum = 0;
-                this.mineCounterNumericUpDown.Maximum = 2;
-                this.maxArmorNumericUpDown.Minimum = 1000;
-                this.maxArmorNumericUpDown.Maximum = 30000;
-            }
-            else if (shipTypeComboBox.Text.Equals("FREIGHTER")) {
-                this.gunCountNumericUpDown.Minimum = 3;
-                this.gunCountNumericUpDown.Maximum = 5;
-                this.turretCountNumericUpDown.Minimum = 3;
-                this.turretCountNumericUpDown.Maximum = 5;
-                this.torpCountNumericUpDown.Minimum = 0;
-                this.torpCountNumericUpDown.Maximum = 2;
-                this.missileCountNumericUpDown.Minimum = 0;
-                this.missileCountNumericUpDown.Maximum = 4;
-                this.maxCargoNumericUpDown.Minimum = 750;
-                this.maxCargoNumericUpDown.Maximum = 1000;
-                this.maxCargoNumericUpDown.Increment = 5;
-                this.maxShieldMountsNumericUpDown.Minimum = 1;
-                this.maxShieldMountsNumericUpDown.Maximum = 2;
-                this.maxDisruptorCountNumericUpDown.Minimum = 0;
-                this.maxDisruptorCountNumericUpDown.Maximum = 0;
-                this.counterMeasureCounterNumericUpDown.Minimum = 0;
-                this.counterMeasureCounterNumericUpDown.Maximum = 2;
-                this.mineCounterNumericUpDown.Minimum = 0;
-                this.mineCounterNumericUpDown.Maximum = 1;
-                this.maxArmorNumericUpDown.Minimum = 1000;
-                this.maxArmorNumericUpDown.Maximum = 30000;
-            }
-            else if (shipTypeComboBox.Text.Equals("TRANSPORT")) {
-                this.gunCountNumericUpDown.Minimum = 0;
-                this.gunCountNumericUpDown.Maximum = 0;
-                this.turretCountNumericUpDown.Minimum = 0;
-                this.turretCountNumericUpDown.Maximum = 12;
-                this.torpCountNumericUpDown.Minimum = 0;
-                this.torpCountNumericUpDown.Maximum = 0;
-                this.missileCountNumericUpDown.Minimum = 0;
-                this.missileCountNumericUpDown.Maximum = 0;
-                this.maxCargoNumericUpDown.Minimum = 750000;
-                this.maxCargoNumericUpDown.Maximum = 1000000;
-                this.maxCargoNumericUpDown.Increment = 500;
-                this.maxShieldMountsNumericUpDown.Minimum = 0;
-                this.maxShieldMountsNumericUpDown.Maximum = 2;
-                this.maxDisruptorCountNumericUpDown.Minimum = 0;
-                this.maxDisruptorCountNumericUpDown.Maximum = 0;
-                this.counterMeasureCounterNumericUpDown.Minimum = 0;
-                this.counterMeasureCounterNumericUpDown.Maximum = 2;
-                this.mineCounterNumericUpDown.Minimum = 0;
-                this.mineCounterNumericUpDown.Maximum = 0;
-                this.maxArmorNumericUpDown.Minimum = 100000;
-                this.maxArmorNumericUpDown.Maximum = 300000;
-            }
-            else if (shipTypeComboBox.Text.Equals("GUNBOAT")) {
-                this.gunCountNumericUpDown.Minimum = 0;
-                this.gunCountNumericUpDown.Maximum = 10;
-                this.turretCountNumericUpDown.Minimum = 0;
-                this.turretCountNumericUpDown.Maximum = 8;
-                this.torpCountNumericUpDown.Minimum = 0;
-                this.torpCountNumericUpDown.Maximum = 2;
-                this.missileCountNumericUpDown.Minimum = 0;
-                this.missileCountNumericUpDown.Maximum = 4;
-                this.maxCargoNumericUpDown.Minimum = 7500;
-                this.maxCargoNumericUpDown.Maximum = 10000;
-                this.maxCargoNumericUpDown.Increment = 50;
-                this.maxShieldMountsNumericUpDown.Minimum = 0;
-                this.maxShieldMountsNumericUpDown.Maximum = 2;
-                this.maxDisruptorCountNumericUpDown.Minimum = 0;
-                this.maxDisruptorCountNumericUpDown.Maximum = 2;
-                this.counterMeasureCounterNumericUpDown.Minimum = 0;
-                this.counterMeasureCounterNumericUpDown.Maximum = 2;
-                this.mineCounterNumericUpDown.Minimum = 0;
-                this.mineCounterNumericUpDown.Maximum = 0;
-                this.maxArmorNumericUpDown.Minimum = 100000;
-                this.maxArmorNumericUpDown.Maximum = 500000;
-            }
-            else if (shipTypeComboBox.Text.Equals("CRUISER")) {
-                this.gunCountNumericUpDown.Minimum = 0;
-                this.gunCountNumericUpDown.Maximum = 15;
-                this.turretCountNumericUpDown.Minimum = 0;
-                this.turretCountNumericUpDown.Maximum = 16;
-                this.torpCountNumericUpDown.Minimum = 0;
-                this.torpCountNumericUpDown.Maximum = 0;
-                this.missileCountNumericUpDown.Minimum = 0;
-                this.missileCountNumericUpDown.Maximum = 0;
-                this.maxCargoNumericUpDown.Minimum = 75000;
-                this.maxCargoNumericUpDown.Maximum = 100000;
-                this.maxCargoNumericUpDown.Increment = 500;
-                this.maxShieldMountsNumericUpDown.Minimum = 0;
-                this.maxShieldMountsNumericUpDown.Maximum = 3;
-                this.maxDisruptorCountNumericUpDown.Minimum = 0;
-                this.maxDisruptorCountNumericUpDown.Maximum = 0;
-                this.counterMeasureCounterNumericUpDown.Minimum = 0;
-                this.counterMeasureCounterNumericUpDown.Maximum = 0;
-                this.mineCounterNumericUpDown.Minimum = 0;
-                this.mineCounterNumericUpDown.Maximum = 0;
-                this.maxArmorNumericUpDown.Minimum = 1000000;
-                this.maxArmorNumericUpDown.Maximum = 3000000;
-            }
-            else if (shipTypeComboBox.Text.Equals("CAPITAL")) {
-                this.gunCountNumericUpDown.Minimum = 0;
-                this.gunCountNumericUpDown.Maximum = 20;
-                this.turretCountNumericUpDown.Minimum = 12;
-                this.turretCountNumericUpDown.Maximum = 22;
-                this.torpCountNumericUpDown.Minimum = 0;
-                this.torpCountNumericUpDown.Maximum = 6;
-                this.missileCountNumericUpDown.Minimum = 0;
-                this.missileCountNumericUpDown.Maximum = 6;
-                this.maxCargoNumericUpDown.Minimum = 750000;
-                this.maxCargoNumericUpDown.Maximum = 1000000;
-                this.maxCargoNumericUpDown.Increment = 500;
-                this.maxShieldMountsNumericUpDown.Minimum = 1;
-                this.maxShieldMountsNumericUpDown.Maximum = 6;
-                this.maxDisruptorCountNumericUpDown.Minimum = 0;
-                this.maxDisruptorCountNumericUpDown.Maximum = 6;
-                this.counterMeasureCounterNumericUpDown.Minimum = 0;
-                this.counterMeasureCounterNumericUpDown.Maximum = 2;
-                this.mineCounterNumericUpDown.Minimum = 0;
-                this.mineCounterNumericUpDown.Maximum = 6;
-                this.maxArmorNumericUpDown.Minimum = 3000000;
-                this.maxArmorNumericUpDown.Maximum = 9000000;
-            }
-            if (shipClassNumericUpDown.Value.Equals(0)) {
-                string shieldType1 = "fighter"; //shields use this one
-                string shieldType2 = "fighter"; //power uses this one
-                shieldTypeTextBox1.Text = shieldType1.ToString();
-                shieldTypeTextBox2.Text = shieldType2.ToString();
-            }
-            else if (shipClassNumericUpDown.Value.Equals(1)) {
-                string shieldType1 = "elite";
-                string shieldType2 = "fighter";
-                shieldTypeTextBox1.Text = shieldType1.ToString();
-                shieldTypeTextBox2.Text = shieldType2.ToString();
-            }
-            else if (shipClassNumericUpDown.Value.Equals(2)) {
-                string shieldType1 = "freighter";
-                string shieldType2 = "freighter";
-                shieldTypeTextBox1.Text = shieldType1.ToString();
-                shieldTypeTextBox2.Text = shieldType2.ToString();
-            }
-            else if (shipClassNumericUpDown.Value.Equals(3)) {
-                string shieldType1 = "elite";
-                string shieldType2 = "elite";
-                shieldTypeTextBox1.Text = shieldType1.ToString();
-                shieldTypeTextBox2.Text = shieldType2.ToString();
-            }
-            CalculateManeuverability();
+
+            return input
+                .Replace("&", "&amp;")
+                .Replace("<", "&lt;")
+                .Replace(">", "&gt;");
         }
 
         /// <summary>
-        /// Generates FLMM XML string for a Freelancer item.
+        /// Converts a full filesystem path into a Freelancer DATA-relative path
+        /// (e.g. "ships\...\ship.cmp") regardless of install directory.
         /// </summary>
-        /// <param name="displayName">In-game display name for the item.</param>
-        /// <param name="Other">Read the comments by the variable definitions...</param>
-        /// <returns>FLMM XML-formatted string ready for parsing by FLMM to insert into Freelancer.</returns>
-        public string MakeFLMMString(string idsName,       //Example: Sigrún
-                                     string shipModel,     //Example: 76-AKRM-H5
-                                     string shipDesc,      //Example: Rheinland Light Fighter
-                                     string shipDetails,   //Example: The biggest baddest ship ever made...
-                                     string gMount,        //Gun Mounts
-                                     string tMount,        //Turret Mounts
-                                     string missile,       //Missile Mounts
-                                     string torp,          //Torpedo mounts
-                                     string armor,         //Amount of armor
-                                     string maxCap,        //Max number of Capacitors
-                                     string maxBot,        //Max number of Nanobots
-                                     string cargo,         //Max Cargo
-                                     string optEquip,      //Most efficient weapon level (base configuration)
-                                     string maxEquip,      //Max weapon level
-                                     string auxComp,       //Additional components that can be installed
-                                     string mine,          //Max mines mountable (if any)
-                                     string counter,       //Max countermeasures mountable (if any)
-                                     string disruptor)     //Max Disruptors mountable (if any)
+        private static string NormalizeFreelancerDataPath(string rawPath)
+        {
+            if (string.IsNullOrWhiteSpace(rawPath))
+            {
+                return string.Empty;
+            }
+
+            string normalized = rawPath.Trim().Replace('/', '\\');
+            const string dataMarker = @"\data\";
+            int idx = normalized.IndexOf(dataMarker, StringComparison.OrdinalIgnoreCase);
+
+            if (idx >= 0)
+            {
+                return normalized.Substring(idx + dataMarker.Length);
+            }
+
+            return normalized;
+        }
+
+        private static int GetMaxWeaponLevel(string maxEquipText)
+        {
+            switch (maxEquipText)
+            {
+                case "Med": return 4;
+                case "Hvy": return 6;
+                case "Vhvy": return 8;
+                case "Aslt": return 10;
+                case "Lght":
+                default: return 2;
+            }
+        }
+
+        private static void AppendHardpoints(StringBuilder sb, string prefix, int count)
+        {
+            for (int j = 1; j <= count; j++)
+            {
+                sb.Append(", ");
+                sb.Append(prefix);
+                sb.Append(j.ToString("D2"));
+            }
+        }
+
+        protected void shipTypeSelector()
+        {
+            switch (shipTypeComboBox.Text)
+            {
+                case "FIGHTER":
+                case "FREIGHTER":
+                case "TRANSPORT":
+                case "GUNBOAT":
+                case "CRUISER":
+                case "CAPITAL":
+                    break;
+                default:
+                    shipTypeComboBox.Text = "FIGHTER";
+                    break;
+            }
+
+            switch (shipTypeComboBox.Text)
+            {
+                case "FIGHTER":
+                    SetShipLimits(0, 8, 0, 8, 0, 4, 0, 8, 20, 250, 5, 0, 2, 0, 4, 0, 2, 0, 2, 1000, 30000);
+                    break;
+                case "FREIGHTER":
+                    SetShipLimits(3, 5, 3, 5, 0, 2, 0, 4, 750, 1000, 5, 1, 2, 0, 0, 0, 2, 0, 1, 1000, 30000);
+                    break;
+                case "TRANSPORT":
+                    SetShipLimits(0, 0, 0, 12, 0, 0, 0, 0, 750000, 1000000, 500, 0, 2, 0, 0, 0, 2, 0, 0, 100000, 300000);
+                    break;
+                case "GUNBOAT":
+                    SetShipLimits(0, 10, 0, 8, 0, 2, 0, 4, 7500, 10000, 50, 0, 2, 0, 2, 0, 2, 0, 0, 100000, 500000);
+                    break;
+                case "CRUISER":
+                    SetShipLimits(0, 15, 0, 16, 0, 0, 0, 0, 75000, 100000, 500, 0, 3, 0, 0, 0, 0, 0, 0, 1000000, 3000000);
+                    break;
+                case "CAPITAL":
+                    SetShipLimits(0, 20, 12, 22, 0, 6, 0, 6, 750000, 1000000, 500, 1, 6, 0, 6, 0, 2, 0, 6, 3000000, 9000000);
+                    break;
+            }
+
+            switch ((int)shipClassNumericUpDown.Value)
+            {
+                case 0:
+                    shieldTypeTextBox1.Text = "fighter";
+                    shieldTypeTextBox2.Text = "fighter";
+                    break;
+                case 1:
+                    shieldTypeTextBox1.Text = "elite";
+                    shieldTypeTextBox2.Text = "fighter";
+                    break;
+                case 2:
+                    shieldTypeTextBox1.Text = "freighter";
+                    shieldTypeTextBox2.Text = "freighter";
+                    break;
+                case 3:
+                    shieldTypeTextBox1.Text = "elite";
+                    shieldTypeTextBox2.Text = "elite";
+                    break;
+            }
+
+            CalculateManeuverability();
+        }
+
+        private void SetShipLimits(
+            decimal gunMin, decimal gunMax,
+            decimal turretMin, decimal turretMax,
+            decimal torpMin, decimal torpMax,
+            decimal missileMin, decimal missileMax,
+            decimal cargoMin, decimal cargoMax, decimal cargoInc,
+            decimal shieldMin, decimal shieldMax,
+            decimal cdMin, decimal cdMax,
+            decimal cmMin, decimal cmMax,
+            decimal mineMin, decimal mineMax,
+            decimal armorMin, decimal armorMax)
+        {
+            gunCountNumericUpDown.Minimum = gunMin;
+            gunCountNumericUpDown.Maximum = gunMax;
+            turretCountNumericUpDown.Minimum = turretMin;
+            turretCountNumericUpDown.Maximum = turretMax;
+            torpCountNumericUpDown.Minimum = torpMin;
+            torpCountNumericUpDown.Maximum = torpMax;
+            missileCountNumericUpDown.Minimum = missileMin;
+            missileCountNumericUpDown.Maximum = missileMax;
+            maxCargoNumericUpDown.Minimum = cargoMin;
+            maxCargoNumericUpDown.Maximum = cargoMax;
+            maxCargoNumericUpDown.Increment = cargoInc;
+            maxShieldMountsNumericUpDown.Minimum = shieldMin;
+            maxShieldMountsNumericUpDown.Maximum = shieldMax;
+            maxDisruptorCountNumericUpDown.Minimum = cdMin;
+            maxDisruptorCountNumericUpDown.Maximum = cdMax;
+            counterMeasureCounterNumericUpDown.Minimum = cmMin;
+            counterMeasureCounterNumericUpDown.Maximum = cmMax;
+            mineCounterNumericUpDown.Minimum = mineMin;
+            mineCounterNumericUpDown.Maximum = mineMax;
+            maxArmorNumericUpDown.Minimum = armorMin;
+            maxArmorNumericUpDown.Maximum = armorMax;
+        }
+
+        /// <summary>
+        /// Generates FLMM XML string for a Freelancer ship entry.
+        /// </summary>
+        public string MakeFLMMString(string idsName,
+                                     string shipModel,
+                                     string shipDesc,
+                                     string shipDetails,
+                                     string gMount,
+                                     string tMount,
+                                     string missile,
+                                     string torp,
+                                     string armor,
+                                     string maxCap,
+                                     string maxBot,
+                                     string cargo,
+                                     string optEquip,
+                                     string maxEquip,
+                                     string auxComp,
+                                     string mine,
+                                     string counter,
+                                     string disruptor)
         {
             StringBuilder sb = new StringBuilder();
             shipTypeSelector();
             CalculateManeuverability();
+
+            string safeName = EscapeXmlText(idsName);
+            string safeModel = EscapeXmlText(shipModel);
+            string safeDesc = EscapeXmlText(shipDesc);
+            string safeDetails = EscapeXmlText(shipDetails);
+            string safeAux = EscapeXmlText(auxComp);
+
             sb.Append("<script>\n");
             sb.Append("<scriptversion>\n");
             sb.Append("1.4\n");
@@ -230,35 +209,29 @@ namespace FLNotePad
             sb.Append(";/////////////////////////////////////////////////////////////By ArchKaine\n");
             sb.Append("[Ship]\n");
             sb.Append("ids_name = 0 ;GENERATESTRRES(\"" + idsName + "\")\n");
-            sb.Append("ids_info = 0 ;GENERATEXMLRES(\"<xml><RDL><PUSH/><TEXT> </TEXT><PARA/>");
+            sb.Append("ids_info = 0 ;GENERATEXMLRES(\"<xml><RDL><PUSH/><TEXT>\u00A0</TEXT><PARA/>");
             sb.Append("<TRA data=\"1\" mask=\"1\" def=\"-2\"/><JUST loc=\"center\"/><TEXT>Stats</TEXT><PARA/>");
-            sb.Append("<TRA data=\"0\" mask=\"1\" def=\"-1\"/><JUST loc=\"left\"/><TEXT> </TEXT><PARA/>");
+            sb.Append("<TRA data=\"0\" mask=\"1\" def=\"-1\"/><JUST loc=\"left\"/><TEXT>\u00A0</TEXT><PARA/>");
             sb.Append("<TEXT>Gun/Turret Mounts: " + gMount + "/" + tMount + "</TEXT><PARA/>");
-            sb.Append("<TEXT>Ordinance Mounts: " + missile + "/" + torp + "</TEXT><PARA/>");
+            sb.Append("<TEXT>Ordnance Mounts: " + missile + "/" + torp + "</TEXT><PARA/>");
             sb.Append("<TEXT>Armor: " + armor + "</TEXT><PARA/>");
             sb.Append("<TEXT>Max Capacitors/Nanobots: " + maxCap + "/" + maxBot + "</TEXT><PARA/>");
-            sb.Append("<TEXT>Cargo Capacity: " + cargo);
-            sb.Append("</TEXT><PARA/>");
-            sb.Append("<TEXT>Optimal/Max Equip. Lvl: " + optEquip + "/" + maxEquip);
-            sb.Append("</TEXT><PARA/>");
-            sb.Append("<TEXT>Auxiliary Components: " + auxComp);
-            sb.Append("</TEXT><PARA/>");
-            sb.Append("<TEXT>Additional Equipment: M(" + mine + "),CM(" + counter + "),CD(" + disruptor);
-            sb.Append(")</TEXT>");
-            sb.Append("<PARA/>");
-            sb.Append("<PARA/>");
-            sb.Append("<POP/></RDL></xml>\")\n;//////////SPACER\n");
+            sb.Append("<TEXT>Cargo Capacity: " + cargo + "</TEXT><PARA/>");
+            sb.Append("<TEXT>Optimal/Max Equip. Lvl: " + optEquip + "/" + maxEquip + "</TEXT><PARA/>");
+            sb.Append("<TEXT>Auxiliary Components: " + safeAux + "</TEXT><PARA/>");
+            sb.Append("<TEXT>Additional Equipment: M(" + mine + "),CM(" + counter + "),CD(" + disruptor + ")</TEXT>");
+            sb.Append("<PARA/><PARA/><POP/></RDL></xml>\")\n;//////////SPACER\n");
+
             sb.Append("ids_info1 = 0 ;GENERATEXMLRES(\"<xml><RDL><PUSH/>");
             sb.Append("<TRA data=\"1\" mask=\"1\" def=\"-2\"/><JUST loc=\"center\"/>");
-            sb.Append("<TEXT>" + shipModel + " \"" + idsName + "\" " + shipDesc);
-            sb.Append("</TEXT><PARA/>");
-            sb.Append("<TRA data=\"0\" mask=\"1\" def=\"-1\"/><JUST loc=\"left\"/><TEXT> </TEXT><PARA/>");
-            sb.Append("<TEXT>" + shipDetails);
-            sb.Append("</TEXT><PARA/>");
+            sb.Append("<TEXT>" + safeModel + " \"" + safeName + "\" " + safeDesc + "</TEXT><PARA/>");
+            sb.Append("<TRA data=\"0\" mask=\"1\" def=\"-1\"/><JUST loc=\"left\"/><TEXT>\u00A0</TEXT><PARA/>");
+            sb.Append("<TEXT>" + safeDetails + "</TEXT><PARA/>");
             sb.Append("<POP/></RDL></xml>\")\n;//////////SPACER\n");
-            sb.Append("ids_info2 = 0 ;GENERATEXMLRES(\"<xml><RDL><PUSH/><TEXT> </TEXT><PARA/>");
+
+            sb.Append("ids_info2 = 0 ;GENERATEXMLRES(\"<xml><RDL><PUSH/><TEXT>\u00A0</TEXT><PARA/>");
             sb.Append("<TEXT>Gun/Turret Mounts: </TEXT><PARA/>");
-            sb.Append("<TEXT>Ordinance Mounts: </TEXT><PARA/>");
+            sb.Append("<TEXT>Ordnance Mounts: </TEXT><PARA/>");
             sb.Append("<TEXT>Armor: </TEXT><PARA/>");
             sb.Append("<TEXT>Max Capacitors/Nanobots: </TEXT><PARA/>");
             sb.Append("<TEXT>Cargo Capacity: </TEXT><PARA/>");
@@ -266,90 +239,89 @@ namespace FLNotePad
             sb.Append("<TEXT>Auxiliary Components: </TEXT><PARA/>");
             sb.Append("<TEXT>Additional Equipment: </TEXT>");
             sb.Append("<POP/></RDL></xml>\")\n;//////////SPACER\n");
-            sb.Append("ids_info3 = 0 ;GENERATEXMLRES(\"<xml><RDL><PUSH/><TEXT> </TEXT><PARA/>");
-            sb.Append("<TEXT>" + gMount + "/" + tMount);
-            sb.Append("</TEXT><PARA/>");
-            sb.Append("<TEXT>" + missile + "/" + torp);
-            sb.Append("</TEXT><PARA/>");
-            sb.Append("<TEXT>" + armor);
-            sb.Append("</TEXT><PARA/>");
-            sb.Append("<TEXT>" + maxCap + "/" + maxBot);
-            sb.Append("</TEXT><PARA/>");
-            sb.Append("<TEXT>" + cargo);
-            sb.Append("</TEXT><PARA/>");
-            sb.Append("<TEXT>" + optEquip + "/" + maxEquip);
-            sb.Append("</TEXT><PARA/>");
-            sb.Append("<TEXT>" + auxComp);
-            sb.Append("</TEXT><PARA/>");
-            sb.Append("<TEXT>M(" + mine + "),CM(" + counter + "),CD(" + disruptor);
-            sb.Append(")</TEXT>");
+
+            sb.Append("ids_info3 = 0 ;GENERATEXMLRES(\"<xml><RDL><PUSH/><TEXT>\u00A0</TEXT><PARA/>");
+            sb.Append("<TEXT>" + gMount + "/" + tMount + "</TEXT><PARA/>");
+            sb.Append("<TEXT>" + missile + "/" + torp + "</TEXT><PARA/>");
+            sb.Append("<TEXT>" + armor + "</TEXT><PARA/>");
+            sb.Append("<TEXT>" + maxCap + "/" + maxBot + "</TEXT><PARA/>");
+            sb.Append("<TEXT>" + cargo + "</TEXT><PARA/>");
+            sb.Append("<TEXT>" + optEquip + "/" + maxEquip + "</TEXT><PARA/>");
+            sb.Append("<TEXT>" + safeAux + "</TEXT><PARA/>");
+            sb.Append("<TEXT>M(" + mine + "),CM(" + counter + "),CD(" + disruptor + ")</TEXT>");
             sb.Append("<POP/></RDL></xml>\")\n;//////////SPACER\n");
+
             sb.Append("ship_class = " + shipClassNumericUpDown.Text + "\n");
-            sb.Append("nickname = " + shipArchNickNameTextBox.Text + "\n");
-            sb.Append("msg_id_prefix = " + messageIDComboBox.Text + "\n");
+            sb.Append("nickname = " + shipArchNickNameTextBox.Text.Trim() + "\n");
+            sb.Append("msg_id_prefix = " + messageIDComboBox.Text.Trim() + "\n");
             sb.Append("mission_property = can_use_berths\n");
             sb.Append("LODranges = 0, 25000\n");
             sb.Append("type = " + shipTypeComboBox.Text + "\n");
-            sb.Append(@";///////////////////////////////////////////////////////////"+"\n");
-            sb.Append(";/////////////////////////////////CMP, MAT, and cockpit info"+"\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
-            try {
-                sb.Append("DA_archetype = " + cmpFilePathTextBox.Text.Substring(49, cmpFilePathTextBox.Text.Length - 49) + "\n");
-                sb.Append("material_library = " + matFilePathTextBox.Text.Substring(49, matFilePathTextBox.Text.Length - 49) + "\n");
-            }
-            catch (Exception) {
+            sb.Append(";///////////////////////////////////////////////////////////\n");
+            sb.Append(";/////////////////////////////////CMP, MAT, and cockpit info\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
 
-                //throw;
+            string cmpPath = NormalizeFreelancerDataPath(cmpFilePathTextBox.Text);
+            if (!string.IsNullOrEmpty(cmpPath))
+            {
+                sb.Append("DA_archetype = " + cmpPath + "\n");
             }
+
+            string matPath = NormalizeFreelancerDataPath(matFilePathTextBox.Text);
+            if (!string.IsNullOrEmpty(matPath))
+            {
+                sb.Append("material_library = " + matPath + "\n");
+            }
+
             sb.Append("material_library = fx\\envmapbasic.mat\n");
             sb.Append("envmap_material = envmapbasic\n");
-            try {
-                sb.Append("cockpit = " + cockpitIniFilePathTextBox.Text.Substring(49, cockpitIniFilePathTextBox.Text.Length - 49) + "\n");
-            }
-            catch (Exception) {
 
-                //throw;
+            string cockpitPath = NormalizeFreelancerDataPath(cockpitIniFilePathTextBox.Text);
+            if (!string.IsNullOrEmpty(cockpitPath))
+            {
+                sb.Append("cockpit = " + cockpitPath + "\n");
             }
-            sb.Append("pilot_mesh = " + pilotMeshComboBox.Text + "\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
-            sb.Append(";///////////////////////////////////////////Bots, Bats, Info"+"\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
-            sb.Append("nanobot_limit = " + maxCapacitorTextBox.Text + "\n");
-            sb.Append("shield_battery_limit = " + maxNanobotTextBox.Text + "\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
-            sb.Append(";////////////////////////////////////Ship Mass and Hold Size"+"\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
+
+            sb.Append("pilot_mesh = " + pilotMeshComboBox.Text.Trim() + "\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
+            sb.Append(";///////////////////////////////////////////Bots, Bats, Info\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
+            sb.Append("nanobot_limit = " + maxNanobotTextBox.Text.Trim() + "\n");
+            sb.Append("shield_battery_limit = " + maxCapacitorTextBox.Text.Trim() + "\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
+            sb.Append(";////////////////////////////////////Ship Mass and Hold Size\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
             sb.Append("mass = " + shipMassNumericUpDown.Value + "\n");
             sb.Append("hold_size = " + maxCargoNumericUpDown.Value + "\n");
             sb.Append("linear_drag = 1.000000\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
-            sb.Append("fuse = intermed_damage_smallship01, 0.000000, 400"+"\n");
-            sb.Append("fuse = intermed_damage_smallship02, 0.000000, 200"+"\n");
-            sb.Append("fuse = intermed_damage_smallship03, 0.000000, 133"+"\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
-            sb.Append(";/////////////////////////////////////////////Max Bank Angle"+"\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
+            sb.Append("fuse = intermed_damage_smallship01, 0.000000, 400\n");
+            sb.Append("fuse = intermed_damage_smallship02, 0.000000, 200\n");
+            sb.Append("fuse = intermed_damage_smallship03, 0.000000, 133\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
+            sb.Append(";/////////////////////////////////////////////Max Bank Angle\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
             sb.Append("max_bank_angle = " + maxBankAngleNumericUpDown.Text + "\n");
-            sb.Append(@";///////////////////////////////////////////////////////////"+"\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
             sb.Append("camera_offset = 13, 47\n");
             sb.Append("camera_angular_acceleration = 0.050000\n");
             sb.Append("camera_horizontal_turn_angle = 17\n");
             sb.Append("camera_vertical_turn_up_angle = 5\n");
             sb.Append("camera_vertical_turn_down_angle = 25\n");
             sb.Append("camera_turn_look_ahead_slerp_amount = 1.000000\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
-            sb.Append(";////////////////////////////////////////Hits and Expl. Info"+"\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
+            sb.Append(";////////////////////////////////////////Hits and Expl. Info\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
             sb.Append("hit_pts = " + maxArmorNumericUpDown.Value + "\n");
             sb.Append("explosion_arch = explosion_li_freighter\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
             sb.Append("surface_hit_effects = 0, small_hull_hit_light01, small_hull_hit_light02, small_hull_hit_light03\n");
             sb.Append("surface_hit_effects = 150, small_hull_hit_medium01, small_hull_hit_medium02, small_hull_hit_medium03\n");
             sb.Append("surface_hit_effects = 300, small_hull_hit_heavy01, small_hull_hit_heavy02, small_hull_hit_heavy03\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
-            sb.Append(";//////////////////////////////////////////Maneuvering Stats"+"\n");
-            sb.Append(";////////////////////////Determined by a spreadsheet by Arch"+"\n");
-            sb.Append(";///////////////////////////////////////////////////////////"+"\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
+            sb.Append(";//////////////////////////////////////////Maneuvering Stats\n");
+            sb.Append(";////////////////////////Determined by a spreadsheet by Arch\n");
+            sb.Append(";///////////////////////////////////////////////////////////\n");
             sb.Append("steering_torque = " + torqueNumericUpDown.Text + "," + torqueNumericUpDown.Text + "," + torqueNumericUpDown.Text + "\n");
             sb.Append("angular_drag = " + dragNumericUpDown.Text + "," + dragNumericUpDown.Text + "," + dragNumericUpDown.Text + "\n");
             sb.Append("rotation_inertia = " + inertiaNumericUpDown.Text + "," + inertiaNumericUpDown.Text + "," + inertiaNumericUpDown.Text + "\n");
@@ -363,154 +335,117 @@ namespace FLNotePad
             sb.Append("HP_bay_surface = HpBayDoor01\n");
             sb.Append("HP_bay_external = HpBayDoor02\n");
             sb.Append("HP_tractor_source = HpTractor_Source\n");
-
             sb.Append("num_exhaust_nozzles = " + engineCountNumericUpDown.Value + "\n");
+
+            int shieldMounts = (int)maxShieldMountsNumericUpDown.Value;
+            int specialMounts = (int)maxSpecialMountsNumericUpDown.Value;
+            int shieldLevel = (int)maxShieldLevelNumericUpDown.Value;
+            int gunCount = (int)gunCountNumericUpDown.Value;
+            int turretCount = (int)turretCountNumericUpDown.Value;
+            int torpCount = (int)torpCountNumericUpDown.Value;
+            int thrusterCount = (int)thrusterCountNumericUpDown.Value;
+            int mineCount = (int)mineCounterNumericUpDown.Value;
+            int cmCount = (int)counterMeasureCounterNumericUpDown.Value;
 
             string sType1 = shieldTypeTextBox1.Text;
             string sType2 = shieldTypeTextBox2.Text;
-            sb.Append("shield_link = l_" + sType1 + "_shield01");
-            sb.Append(", HpMount");
-            if (maxShieldMountsNumericUpDown.Value > 0)
-                for (int j = 1; j < maxShieldMountsNumericUpDown.Value + 1; ++j) {
-                    sb.Append(", ");
-                    sb.Append("HpShield");
-                    if (j < 10) { sb.Append("0"); }
-                    sb.Append(j);
-                }
-            if (maxSpecialMountsNumericUpDown.Value > 0)
-                for (int j = 1; j < maxSpecialMountsNumericUpDown.Value + 1; ++j) {
-                    sb.Append(", ");
-                    sb.Append("HpSpecial");
-                    if (j < 10) { sb.Append("0"); }
-                    sb.Append(j);
-                }
-            if (canMountPowerGenCheckBox.Checked) {
+
+            sb.Append("shield_link = l_" + sType1 + "_shield01, HpMount");
+            AppendHardpoints(sb, "HpShield", shieldMounts);
+            AppendHardpoints(sb, "HpSpecial", specialMounts);
+            if (canMountPowerGenCheckBox.Checked)
+            {
                 sb.Append(", SpConnect01");
             }
             sb.Append("\n");
-            sb.Append("hp_type = hp_" + sType2 + "_shield_generator");
-            sb.Append(", HpCloak");
-            if (maxSpecialMountsNumericUpDown.Value > 0) {
-                for (int j = 1; j < maxSpecialMountsNumericUpDown.Value + 1; ++j) {
-                    sb.Append(", ");
-                    sb.Append("HpSpecial");
-                    if (j < 10) { sb.Append("0"); }
-                    sb.Append(j);
-                }
-            }
+
+            sb.Append("hp_type = hp_" + sType2 + "_shield_generator, HpCloak");
+            AppendHardpoints(sb, "HpSpecial", specialMounts);
             sb.Append("\n");
 
-
-
-            if (maxShieldMountsNumericUpDown.Value > 0) {
-                for (decimal i = maxShieldLevelNumericUpDown.Value; i > 0; --i) {
-                    //StringBuilder sb = new StringBuilder();
+            if (shieldMounts > 0)
+            {
+                for (int i = shieldLevel; i > 0; i--)
+                {
                     sb.Append("hp_type = hp_" + sType1 + "_shield_special_" + i);
-                    for (int j = 1; j < maxShieldMountsNumericUpDown.Value + 1; ++j) {
-                        sb.Append(", ");
-                        sb.Append("HpShield");
-                        if (j < 10) { sb.Append("0"); }
-                        sb.Append(j);
-                    }
+                    AppendHardpoints(sb, "HpShield", shieldMounts);
                     sb.Append("\n");
-                    //return (sb.ToString());
                 }
             }
-            if (adminShipCheckBox.Checked) {
-                //This is for the admin shields that only admin ships can mount
+
+            if (adminShipCheckBox.Checked && shieldMounts > 0)
+            {
                 sb.Append("hp_type = hp_freighter_shield_special_3");
-                for (int j = 1; j < maxShieldMountsNumericUpDown.Value + 1; ++j) {
-                    sb.Append(", ");
-                    sb.Append("HpShield");
-                    if (j < 10) { sb.Append("0"); }
-                    sb.Append(j);
-                }
+                AppendHardpoints(sb, "HpShield", shieldMounts);
                 sb.Append("\n");
             }
 
-            if (canMountPowerGenCheckBox.Checked) {
-                sb.Append(@"hp_type = hp_fighter_shield_special_2, SpConnect01" + "\n");
+            if (canMountPowerGenCheckBox.Checked)
+            {
+                sb.Append("hp_type = hp_fighter_shield_special_2, SpConnect01\n");
             }
 
-            if (gunCountNumericUpDown.Value > 0) {
-                decimal k = 0;
-                if (maxEquipComboBox.Text.Equals("")) { k = 2; } else if (maxEquipComboBox.Text.Equals("Lght")) { k = 2; } else if (maxEquipComboBox.Text.Equals("Med")) { k = 4; } else if (maxEquipComboBox.Text.Equals("Hvy")) { k = 6; } else if (maxEquipComboBox.Text.Equals("Vhvy")) { k = 8; } else if (maxEquipComboBox.Text.Equals("Aslt")) { k = 10; }
-                for (decimal i = k; i > 0; --i) {
+            int maxWeaponLevel = GetMaxWeaponLevel(maxEquipComboBox.Text);
+
+            if (gunCount > 0)
+            {
+                for (int i = maxWeaponLevel; i > 0; i--)
+                {
                     sb.Append("hp_type = hp_gun_special_" + i);
-                    for (int j = 1; j < gunCountNumericUpDown.Value + 1; ++j) {
-                        sb.Append(", ");
-                        sb.Append("HpWeapon");
-                        if (j < 10) { sb.Append("0"); }
-                        sb.Append(j);
-                    }
+                    AppendHardpoints(sb, "HpWeapon", gunCount);
                     sb.Append("\n");
                 }
             }
-            if (turretCountNumericUpDown.Value > 0) {
-                decimal m = 0;
-                if (maxEquipComboBox.Text.Equals("")) { m = 2; } else if (maxEquipComboBox.Text.Equals("Lght")) { m = 2; } else if (maxEquipComboBox.Text.Equals("Med")) { m = 4; } else if (maxEquipComboBox.Text.Equals("Hvy")) { m = 6; } else if (maxEquipComboBox.Text.Equals("Vhvy")) { m = 8; } else if (maxEquipComboBox.Text.Equals("Aslt")) { m = 10; }
-                for (decimal i = m; i > 0; --i) {
+
+            if (turretCount > 0)
+            {
+                for (int i = maxWeaponLevel; i > 0; i--)
+                {
                     sb.Append("hp_type = hp_turret_special_" + i);
-                    for (int j = 1; j < turretCountNumericUpDown.Value + 1; ++j) {
-                        sb.Append(", ");
-                        sb.Append("HpTurret");
-                        if (j < 10) { sb.Append("0"); }
-                        sb.Append(j);
-                    }
+                    AppendHardpoints(sb, "HpTurret", turretCount);
                     sb.Append("\n");
                 }
             }
 
-            if (torpCountNumericUpDown.Value > 0) {
-                for (int i = 2; i > 0; --i) {
+            if (torpCount > 0)
+            {
+                for (int i = 2; i > 0; i--)
+                {
                     sb.Append("hp_type = hp_torpedo_special_" + i);
-                    for (int j = 1; j < torpCountNumericUpDown.Value + 1; ++j) {
-                        sb.Append(", ");
-                        sb.Append("HpTorpedo");
-                        if (j < 10) { sb.Append("0"); }
-                        sb.Append(j);
-                    }
+                    AppendHardpoints(sb, "HpTorpedo", torpCount);
                     sb.Append("\n");
                 }
             }
 
-            if (thrusterCountNumericUpDown.Value > 0) {
+            if (thrusterCount > 0)
+            {
                 sb.Append("hp_type = hp_thruster");
-                for (int j = 1; j < thrusterCountNumericUpDown.Value + 1; ++j) {
-                    sb.Append(", ");
-                    sb.Append("HpThruster");
-                    if (j < 10) { sb.Append("0"); }
-                    sb.Append(j);
-                }
+                AppendHardpoints(sb, "HpThruster", thrusterCount);
                 sb.Append("\n");
             }
 
-            if (mineCounterNumericUpDown.Value > 0) {
+            if (mineCount > 0)
+            {
                 sb.Append("hp_type = hp_mine_dropper");
-                for (int j = 1; j < mineCounterNumericUpDown.Value + 1; ++j) {
-                    sb.Append(", ");
-                    sb.Append("HpMine");
-                    if (j < 10) { sb.Append("0"); }
-                    sb.Append(j);
-                }
+                AppendHardpoints(sb, "HpMine", mineCount);
                 sb.Append("\n");
             }
 
-            if (counterMeasureCounterNumericUpDown.Value > 0) {
+            if (cmCount > 0)
+            {
                 sb.Append("hp_type = hp_countermeasure_dropper");
-                for (int j = 1; j < mineCounterNumericUpDown.Value + 1; ++j) {
-                    sb.Append(", ");
-                    sb.Append("HpCM");
-                    if (j < 10) { sb.Append("0"); }
-                    sb.Append(j);
-                }
+                AppendHardpoints(sb, "HpCM", cmCount);
                 sb.Append("\n");
             }
+
             sb.Append("</source>\n");
             sb.Append("</data>\n");
-            return (sb.ToString());
+            sb.Append("</script>\n");
+            return sb.ToString();
         }
-        protected bool CalculateManeuverability() {
+
+        protected bool CalculateManeuverability()
+        {
             decimal guns = gunCountNumericUpDown.Value;
             decimal turrets = turretCountNumericUpDown.Value;
             decimal missiles = missileCountNumericUpDown.Value;
@@ -520,160 +455,124 @@ namespace FLNotePad
             decimal cargo = maxCargoNumericUpDown.Value;
             decimal shields = maxShieldMountsNumericUpDown.Value;
             decimal hits = maxArmorNumericUpDown.Value;
-            decimal power = (guns + turrets + missiles + torps + mines + cm) * 4;
-            decimal mass = (guns * 4) + (turrets * 4) + (torps * 8) + (power / 25) + (hits / 250) + cargo + (shields * 75);
-            if (spaceSuperiorityCheckBox.Checked & mass > shipMassNumericUpDown.Minimum) {
-                int I = 0;
-                //mass = shipMassNumericUpDown.Value / 2;
-                //decimal mass2 = mass;
-                shipMassNumericUpDown.Value = mass / 2;
-                I++;
-            }
-            else if (mass < shipMassNumericUpDown.Minimum) {
-                mass = shipMassNumericUpDown.Minimum;
-            }
-            else if (mass > shipMassNumericUpDown.Maximum) {
-                mass = shipMassNumericUpDown.Maximum;
-            }
-            else {
-                decimal mass2 = mass;
-                shipMassNumericUpDown.Value = mass2;
+
+            decimal power = (guns + turrets + missiles + torps + mines + cm) * 4m;
+            decimal mass = (guns * 4m) + (turrets * 4m) + (torps * 8m) + (power / 25m) + (hits / 250m) + cargo + (shields * 75m);
+
+            if (spaceSuperiorityCheckBox.Checked)
+            {
+                mass /= 2m;
             }
 
-            int base_torque = 2000000;
-            int base_drag = 1000000;
-            int base_inertia = 100000;
-            if (shipTypeComboBox.Text.Equals("")) {
-                decimal mass2 = shipMassNumericUpDown.Value;
-                decimal steering_torque = base_torque - (mass2 * 500);
-                decimal angular_drag = base_drag;
-                decimal rotation_inertia = base_inertia;
-                torqueNumericUpDown.Text = steering_torque.ToString();
-                dragNumericUpDown.Text = angular_drag.ToString();
-                inertiaNumericUpDown.Text = rotation_inertia.ToString();
+            mass = Math.Clamp(mass, shipMassNumericUpDown.Minimum, shipMassNumericUpDown.Maximum);
+            shipMassNumericUpDown.Value = mass;
+
+            const decimal baseTorque = 2000000m;
+            const decimal baseDrag = 1000000m;
+            const decimal baseInertia = 100000m;
+
+            decimal steeringTorque;
+            decimal angularDrag;
+            decimal rotationInertia;
+
+            switch (shipTypeComboBox.Text)
+            {
+                case "FREIGHTER":
+                    steeringTorque = baseTorque - (mass * 650m);
+                    angularDrag = baseDrag;
+                    rotationInertia = baseInertia;
+                    break;
+                case "TRANSPORT":
+                    steeringTorque = (baseTorque * 1000m) - (mass * 700m);
+                    angularDrag = baseDrag * 1000m;
+                    rotationInertia = baseInertia * 1000m;
+                    break;
+                case "GUNBOAT":
+                    steeringTorque = (baseTorque * 100m) - (mass * 5850m);
+                    angularDrag = baseDrag * 100m;
+                    rotationInertia = baseInertia * 100m;
+                    break;
+                case "CRUISER":
+                    steeringTorque = (baseTorque * 100m) - (mass * 750m);
+                    angularDrag = baseDrag * 100m;
+                    rotationInertia = baseInertia * 100m;
+                    break;
+                case "CAPITAL":
+                    steeringTorque = (baseTorque * 1000m) - (mass * 750m);
+                    angularDrag = baseDrag * 1000m;
+                    rotationInertia = baseInertia * 1000m;
+                    break;
+                case "FIGHTER":
+                default:
+                    steeringTorque = baseTorque - (mass * 500m);
+                    angularDrag = baseDrag;
+                    rotationInertia = baseInertia;
+                    break;
             }
-            else if (shipTypeComboBox.Text.Equals("FIGHTER")) {
-                decimal mass2 = shipMassNumericUpDown.Value;
-                decimal steering_torque = base_torque - (mass2 * 500);
-                decimal angular_drag = base_drag;
-                decimal rotation_inertia = base_inertia;
-                torqueNumericUpDown.Text = steering_torque.ToString();
-                dragNumericUpDown.Text = angular_drag.ToString();
-                inertiaNumericUpDown.Text = rotation_inertia.ToString();
-            }
-            else if (shipTypeComboBox.Text.Equals("FREIGHTER")) {
-                decimal mass2 = shipMassNumericUpDown.Value;
-                decimal steering_torque = base_torque - (mass2 * 650);
-                decimal angular_drag = base_drag;
-                decimal rotation_inertia = base_inertia;
-                torqueNumericUpDown.Text = steering_torque.ToString();
-                dragNumericUpDown.Text = angular_drag.ToString();
-                inertiaNumericUpDown.Text = rotation_inertia.ToString();
-            }
-            else if (shipTypeComboBox.Text.Equals("TRANSPORT")) {
-                decimal mass2 = shipMassNumericUpDown.Value;
-                decimal steering_torque = base_torque * 1000 - (mass2 * 700);
-                decimal angular_drag = base_drag * 1000;
-                decimal rotation_inertia = base_inertia * 1000;
-                torqueNumericUpDown.Text = steering_torque.ToString();
-                dragNumericUpDown.Text = angular_drag.ToString();
-                inertiaNumericUpDown.Text = rotation_inertia.ToString();
-            }
-            else if (shipTypeComboBox.Text.Equals("GUNBOAT")) {
-                decimal mass2 = shipMassNumericUpDown.Value;
-                decimal steering_torque = base_torque * 100 - (mass2 * 5850);
-                decimal angular_drag = base_drag * 100;
-                decimal rotation_inertia = base_inertia * 100;
-                torqueNumericUpDown.Text = steering_torque.ToString();
-                dragNumericUpDown.Text = angular_drag.ToString();
-                inertiaNumericUpDown.Text = rotation_inertia.ToString();
-            }
-            else if (shipTypeComboBox.Text.Equals("CRUISER")) {
-                decimal mass2 = shipMassNumericUpDown.Value;
-                decimal steering_torque = base_torque * 100 - (mass2 * 750);
-                decimal angular_drag = base_drag * 100;
-                decimal rotation_inertia = base_inertia * 100;
-                torqueNumericUpDown.Text = steering_torque.ToString();
-                dragNumericUpDown.Text = angular_drag.ToString();
-                inertiaNumericUpDown.Text = rotation_inertia.ToString();
-            }
-            else if (shipTypeComboBox.Text.Equals("CAPITAL")) {
-                decimal mass2 = shipMassNumericUpDown.Value;
-                decimal steering_torque = base_torque * 1000 - (mass2 * 750);
-                decimal angular_drag = base_drag * 1000;
-                decimal rotation_inertia = base_inertia * 1000;
-                torqueNumericUpDown.Text = steering_torque.ToString();
-                dragNumericUpDown.Text = angular_drag.ToString();
-                inertiaNumericUpDown.Text = rotation_inertia.ToString();
-            }
-            return (true);
+
+            torqueNumericUpDown.Text = steeringTorque.ToString();
+            dragNumericUpDown.Text = angularDrag.ToString();
+            inertiaNumericUpDown.Text = rotationInertia.ToString();
+
+            return true;
         }
 
-        private void UpdateShipSelectionButton_Click(object sender, EventArgs e) {
+        private void UpdateShipSelectionButton_Click(object sender, EventArgs e)
+        {
             shipTypeSelector();
         }
 
-        private void button1_Click(object sender, EventArgs e) {
-            string idsName = shipNameTextBox.Text;
-            string ShipModel = shipModelTextBox.Text;
-            string ShipDesc = shipRoleTextBox.Text;
-            string ShipDetails = shipDetailsTextBox.Text;
-            string GMount = gunCountNumericUpDown.Text;
-            string TMount = turretCountNumericUpDown.Text;
-            string Missile = missileCountNumericUpDown.Text;
-            string Torp = torpCountNumericUpDown.Text;
-            string Armor = maxArmorNumericUpDown.Text;
-            string MaxCap = maxCapacitorTextBox.Text;
-            string MaxBot = maxNanobotTextBox.Text;
-            string Cargo = maxCargoNumericUpDown.Text;
-            string OptEquip = optEquipComboBox.Text;
-            string MaxEquip = maxEquipComboBox.Text;
-            string AuxComp = auxComponentsTextBox.Text;
-            string Mine = mineCounterNumericUpDown.Text;
-            string Counter = counterMeasureCounterNumericUpDown.Text;
-            string Disruptor = maxDisruptorCountNumericUpDown.Text;
-
-            searchableRichTextBox1.Text = this.MakeFLMMString(
-                idsName,       //Example: Sigrún
-                ShipModel,     //Example: 76-AKRM-H5
-                ShipDesc,      //Example: Rheinland Light Fighter
-                ShipDetails,   //Example: The biggest baddest ship ever made...
-                GMount,        //Gun Mounts
-                TMount,        //Turret Mounts
-                Missile,       //Missile Mounts
-                Torp,          //Torpedo mounts
-                Armor,         //Amount of armor
-                MaxCap,        //Max number of Capacitors
-                MaxBot,        //Max number of Nanobots
-                Cargo,         //Max Cargo
-                OptEquip,      //Most efficient weapon level (base configuration)
-                MaxEquip,      //Max weapon level
-                AuxComp,       //Additional components that can be installed
-                Mine,          //Max mines mountable (if any)
-                Counter,       //Max countermeasures mountable (if any)
-                Disruptor);    //Max Disruptors mountable (if any)
+        private void button1_Click(object sender, EventArgs e)
+        {
+            searchableRichTextBox1.Text = MakeFLMMString(
+                shipNameTextBox.Text,
+                shipModelTextBox.Text,
+                shipRoleTextBox.Text,
+                shipDetailsTextBox.Text,
+                gunCountNumericUpDown.Text,
+                turretCountNumericUpDown.Text,
+                missileCountNumericUpDown.Text,
+                torpCountNumericUpDown.Text,
+                maxArmorNumericUpDown.Text,
+                maxCapacitorTextBox.Text,
+                maxNanobotTextBox.Text,
+                maxCargoNumericUpDown.Text,
+                optEquipComboBox.Text,
+                maxEquipComboBox.Text,
+                auxComponentsTextBox.Text,
+                mineCounterNumericUpDown.Text,
+                counterMeasureCounterNumericUpDown.Text,
+                maxDisruptorCountNumericUpDown.Text);
         }
 
-        private void button2_Click(object sender, EventArgs e) {
-            if (openFileDialog1.ShowDialog() == DialogResult.OK) {
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (openFileDialog1.ShowDialog() == DialogResult.OK)
+            {
                 cmpFilePathTextBox.Text = openFileDialog1.FileName;
             }
         }
 
-        private void button3_Click(object sender, EventArgs e) {
-            if (openFileDialog1.ShowDialog() == DialogResult.OK) {
+        private void button3_Click(object sender, EventArgs e)
+        {
+            if (openFileDialog1.ShowDialog() == DialogResult.OK)
+            {
                 matFilePathTextBox.Text = openFileDialog1.FileName;
             }
         }
 
-        private void button4_Click(object sender, EventArgs e) {
-            if (openFileDialog1.ShowDialog() == DialogResult.OK) {
+        private void button4_Click(object sender, EventArgs e)
+        {
+            if (openFileDialog1.ShowDialog() == DialogResult.OK)
+            {
                 cockpitIniFilePathTextBox.Text = openFileDialog1.FileName;
             }
         }
 
-        private void button5_Click(object sender, EventArgs e) {
-            if (openFileDialog1.ShowDialog() == DialogResult.OK) {
+        private void button5_Click(object sender, EventArgs e)
+        {
+            if (openFileDialog1.ShowDialog() == DialogResult.OK)
+            {
                 pilotMeshComboBox.Text = openFileDialog1.FileName;
             }
         }
